@@ -1,0 +1,29 @@
+{
+  "environment": {
+    "go_version": "go1.27.1 windows/amd64",
+    "race_test_env": "Ubuntu 24.04.4 LTS (WSL2), go1.22.12 + gcc"
+  },
+  "throughput_benchmark": {
+    "workload": "10 concurrent clients x 1,000 Append writes (TestThroughput)",
+    "periodic_baseline_ops_per_sec": [7448.4, 7161.7, 7319.4],
+    "periodic_baseline_mean_ops_per_sec": 7309.8,
+    "immediate_replication_ops_per_sec": [13592.8, 13407.3, 13851.4],
+    "immediate_replication_mean_ops_per_sec": 13617.2,
+    "relative_speedup_pct": 86.3
+  },
+  "shardkv_suite_runtime_sec": {
+    "suite": "Full ShardKV 13-test suite (incl. Challenge1Delete, Challenge2Unaffected, Challenge2Partial)",
+    "periodic_baseline_runs_sec": [95.483, 93.939, 95.070],
+    "periodic_baseline_mean_sec": 94.831,
+    "immediate_replication_runs_sec": [89.187, 91.271, 88.345],
+    "immediate_replication_mean_sec": 89.601,
+    "relative_reduction_pct": 5.5
+  },
+  "verification_summary": {
+    "shardctrler_tests": "PASS (2/2 + TestExtraBalance)",
+    "shardkv_3_round_regression": "PASS (39/39 test executions across 3 rounds)",
+    "race_detector": "PASS (0 data races under go test -race)",
+    "raft_regression": "PASS (25/25 incl. 2A/2B/2C/2D Snapshotting)",
+    "partial_handoff_trace": "PASS (3/3 rounds + -race)"
+  }
+}

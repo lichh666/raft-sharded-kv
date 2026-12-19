@@ -1,0 +1,18 @@
+# Binaries & build outputs
+*.exe
+*.test
+*.out
+*.so
+bin/
+dist/
+
+# Logs & temporary artifacts
+*.log
+mr-out-*
+mr-tmp-*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+__pycache__/

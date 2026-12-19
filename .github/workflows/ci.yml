@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  go-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Test MapReduce & ShardCtrler with race detector
+        run: go test -race -count=1 -v ./pkg/mr ./pkg/shardctrler
+      - name: Test ShardKV partial handoff & extra invariants with race detector
+        run: |
+          go test -race -tags lab4trace -count=1 -v -run '^TestHandoffTrace$' ./pkg/shardkv
+          go test -race -tags lab4extra -count=1 -v -run '^TestExtra' ./pkg/shardctrler ./pkg/shardkv
+      - name: Run concurrent write throughput benchmark
+        run: go test -tags lab4extra -count=1 -v -run '^TestThroughput$' ./pkg/shardkv

@@ -1,0 +1,12 @@
+--- a/pkg/raft/raft.go
++++ b/pkg/raft/raft.go
+@@ -768,9 +768,6 @@
+ 	rf.matchIndex[rf.me] = index
+ 	if len(rf.peers) == 1 {
+ 		rf.advanceCommit(index)
+-	} else {
+-		// Start replication immediately. Busy peers batch subsequent entries.
+-		rf.replicate(time.Now())
+ 	}
+ 	return index, rf.currentTerm, true
+ }
